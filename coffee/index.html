@@ -279,6 +279,17 @@
     border: 1px solid var(--border-soft);
     border-radius: var(--radius);
   }
+  /* 看完時間之後，把人帶到下面的表單 */
+  .cal-next { margin-top: 1.6rem; text-align: center; }
+  .cal-btn {
+    display: inline-block;
+    background: var(--navy); color: #fff;
+    padding: 14px 32px; border-radius: var(--radius-sm);
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    transition: background 0.18s;
+  }
+  .cal-btn:hover { background: var(--navy-mid); }
+
   /* 行事曆載入前、或是載入失敗時會看到這段，確保永遠有路可以預約 */
   .cal-fallback {
     margin-top: 1.1rem;
@@ -418,6 +429,7 @@
     .qa summary { padding: 1rem 1.1rem; font-size: 0.95rem; }
     .qa-body { padding: 1.1rem 1.1rem 1.3rem 2.6rem; }
     button[type="submit"] { width: 100%; }
+    .cal-btn { display: block; }
   }
 </style>
 </head>
@@ -426,8 +438,8 @@
 <!-- ═══ 右上角浮動按鈕 ═══ -->
 <div class="float-btns">
   <button type="button" class="fbtn fbtn-lang" id="langBtn">English</button>
-  <a href="#calendar" class="fbtn fbtn-book">
-    <span class="zh">如何報名</span><span class="en">How to book</span>
+  <a href="#book" class="fbtn fbtn-book">
+    <span class="zh">我要報名</span><span class="en">Book a class</span>
   </a>
 </div>
 
@@ -550,7 +562,7 @@
       <article class="course">
         <div class="course-head">
           <span class="course-name"><span class="zh">Entry Level 基礎咖啡</span><span class="en">Entry · Coffee Basics</span></span>
-          <span class="course-dur"><span class="zh">70 分鐘</span><span class="en">70 min</span></span>
+          <span class="course-dur"><span class="zh">75 分鐘</span><span class="en">75 min</span></span>
           <span class="course-tag">1 on 1</span>
         </div>
         <ul>
@@ -582,7 +594,7 @@
       <article class="course">
         <div class="course-head">
           <span class="course-name"><span class="zh">Advanced 咖啡師進階</span><span class="en">Advanced · Barista Skills</span></span>
-          <span class="course-dur"><span class="zh">130 分鐘</span><span class="en">130 min</span></span>
+          <span class="course-dur"><span class="zh">120 分鐘</span><span class="en">120 min</span></span>
           <span class="course-tag">1 on 1</span>
         </div>
         <ul>
@@ -645,18 +657,18 @@
           <p>從認識濃縮咖啡的萃取標準開始，接著有充裕時間練習打奶泡 —— 用手感受鋼杯的溫度，知道幾度該停。然後實際拉出圖案。</p>
           <p>依照你選的課程，和每一位學員的學習情況可能有所不同：</p>
           <ul>
-            <li><strong>Entry Level（70 分鐘）</strong>：Flat white、Latte、Cappuccino，基礎奶泡與愛心拉花</li>
+            <li><strong>Entry Level（75 分鐘）</strong>：Flat white、Latte、Cappuccino，基礎奶泡與愛心拉花</li>
             <li><strong>Latte Art（90 分鐘）</strong>：同上，追加拉花(推心 Tulip) </li>
-            <li><strong>Advanced（130 分鐘）</strong>：澳洲 Cafe 常見六種飲品，進階拉花技巧，另附求職咖啡師電子書以及履歷健檢</li>
+            <li><strong>Advanced（120 分鐘）</strong>：澳洲 Cafe 常見六種飲品，進階拉花技巧，另附求職咖啡師電子書以及履歷健檢</li>
           </ul>
           <p>每一堂都含實體講義和完課證書護貝版，回家之後還能照著練。</p></div>
           <div class="en"><p>This isn&rsquo;t a class where you watch and take photos. You&rsquo;re standing at the machine making coffee the whole time.</p>
           <p>We start with what a good espresso extraction looks like, then spend most of the session on milk &mdash; feeling the jug with your hand so you know when to stop. Then you pour.</p>
           <p>How far you get depends on the class:</p>
           <ul>
-            <li><strong>Entry (70 min)</strong>: Flat White, Latte, Cappuccino, basic milk and a heart</li>
+            <li><strong>Entry (75 min)</strong>: Flat White, Latte, Cappuccino, basic milk and a heart</li>
             <li><strong>Latte Art (90 min)</strong>: the above plus tulips</li>
-            <li><strong>Advanced (130 min)</strong>: the six drinks Australian cafes serve daily, advanced latte art, plus a barista job-hunting e-book</li>
+            <li><strong>Advanced (120 min)</strong>: the six drinks Australian cafes serve daily, advanced latte art, plus a barista job-hunting e-book</li>
           </ul>
           <p>Every class comes with printed notes and a laminated certificate, so you can keep practising at home.</p></div>
         </div>
@@ -744,21 +756,25 @@
   </div>
 </section>
 
-<!-- ═══ 行事曆：直接看可預約的日期並下訂 ═══
+<!-- ═══ 行事曆：讓對方先看時間，報名還是走下面的表單 ═══
      這一段是 cal.com 的 inline embed。
      想換成別的行事曆連結，改頁面最下方 calLink 那一行就好。
 -->
 <section class="cal-section" id="calendar">
   <div class="page-wrap">
-    <div class="section-eyebrow">Pick a time</div>
-    <h2 class="section-heading"><span class="zh">看看可以預約的時間</span><span class="en">See available times</span></h2>
-    <p class="section-lead"><span class="zh">下面是 1 對 1 課程目前開放的日期，選好時間就可以直接預約，不用等我回覆。Cafe Group 小班或還在考慮的話，用再下面的表單跟我說就好。</span><span class="en">Below are the dates currently open for 1-on-1 classes &mdash; pick a time and book straight away, no need to wait for me to reply. For the Cafe Group class, or if you&rsquo;re still deciding, use the form further down instead.</span></p>
+    <div class="section-eyebrow">Availability</div>
+    <h2 class="section-heading"><span class="zh">先看看最近有哪些時間</span><span class="en">When I&rsquo;m currently free</span></h2>
+    <p class="section-lead"><span class="zh">下面是 1 對 1 課程最近開放的時段，可以先確認哪天方便。<strong>決定好之後，往下填表單告訴我你想上哪一堂課</strong>，我會用 Email 跟你確認細節。直接在行事曆上預約也可以，我一樣會跟你聯絡。</span><span class="en">Here are the slots currently open for 1-on-1 classes, so you can see what suits you. <strong>Once you&rsquo;ve had a look, scroll down and fill in the form</strong> to tell me which class you&rsquo;d like, and I&rsquo;ll email you to confirm the details. You&rsquo;re welcome to book straight from the calendar too &mdash; I&rsquo;ll be in touch either way.</span></p>
 
     <div id="cal-inline"></div>
 
+    <p class="cal-next">
+      <a href="#book" class="cal-btn"><span class="zh">看好了，前往填表單 ↓</span><span class="en">Looks good &mdash; take me to the form ↓</span></a>
+    </p>
+
     <p class="cal-fallback">
-      <span class="zh">行事曆沒出現的話，點這裡開啟預約頁面：</span>
-      <span class="en">Calendar not loading? Open the booking page here:</span>
+      <span class="zh">行事曆沒出現的話，點這裡查看時間：</span>
+      <span class="en">Calendar not loading? Check the times here:</span>
       <a href="https://cal.com/jen.alsojill/1-on-1-coffee-course" target="_blank" rel="noopener">cal.com/jen.alsojill</a>
     </p>
   </div>
@@ -793,12 +809,18 @@
       </div>
 
       <div class="field">
+        <label class="q" for="cert"><span class="zh">證書上想印的名字（選填）</span><span class="en">Name for your certificate (optional)</span></label>
+        <p class="hint"><span class="zh">完課證書會印上這個名字，英文名、中文名或綽號都可以。留空的話我就用上面那一欄的名字。</span><span class="en">This is the name that goes on your completion certificate &mdash; English name, Chinese name or a nickname, whatever you prefer. Leave it blank and I&rsquo;ll use the name above.</span></p>
+        <input type="text" id="cert" name="證書名字">
+      </div>
+
+      <div class="field">
         <span class="q"><span class="zh">想上哪一堂課？</span><span class="en">Which class are you interested in?</span></span>
         <p class="hint"><span class="zh">還不確定的話勾最後一項就好。</span><span class="en">Not sure yet? Just pick the last option.</span></p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="想上的課程" value="Entry 基礎咖啡 $169" required><span><strong><span class="zh">Entry 基礎咖啡</span><span class="en">Entry · Coffee Basics</span></strong><em><span class="zh">70 分鐘 · $169</span><span class="en">70 min · $169</span></em></span></label>
+          <label class="opt"><input type="radio" name="想上的課程" value="Entry 基礎咖啡 $169" required><span><strong><span class="zh">Entry 基礎咖啡</span><span class="en">Entry · Coffee Basics</span></strong><em><span class="zh">75 分鐘 · $169</span><span class="en">75 min · $169</span></em></span></label>
           <label class="opt"><input type="radio" name="想上的課程" value="Latte Art 入門拉花 $189"><span><strong><span class="zh">Latte Art 入門拉花</span><span class="en">Latte Art · Beginner</span></strong><em><span class="zh">90 分鐘 · $189</span><span class="en">90 min · $189</span></em></span></label>
-          <label class="opt"><input type="radio" name="想上的課程" value="Advanced 咖啡師進階 $269"><span><strong><span class="zh">Advanced 咖啡師進階</span><span class="en">Advanced · Barista Skills</span></strong><em><span class="zh">130 分鐘 · $269</span><span class="en">130 min · $269</span></em></span></label>
+          <label class="opt"><input type="radio" name="想上的課程" value="Advanced 咖啡師進階 $269"><span><strong><span class="zh">Advanced 咖啡師進階</span><span class="en">Advanced · Barista Skills</span></strong><em><span class="zh">120 分鐘 · $269</span><span class="en">120 min · $269</span></em></span></label>
           <label class="opt"><input type="radio" name="想上的課程" value="Cafe Group 小班 $199"><span><strong>Cafe Group</strong><em><span class="zh">季節限定 Jan 2027 · $199</span><span class="en">Seasonal, Jan 2027 · $199</span></em></span></label>
           <label class="opt"><input type="radio" name="想上的課程" value="還不確定，想先討論"><span><strong><span class="zh">還不確定</span><span class="en">Not sure yet</span></strong><em><span class="zh">想先討論看看哪一堂適合我</span><span class="en">I&rsquo;d like help choosing</span></em></span></label>
         </div>
