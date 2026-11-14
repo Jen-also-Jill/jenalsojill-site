@@ -269,6 +269,25 @@
   .qa-body ul.price b { color: var(--navy); font-weight: 600; white-space: nowrap; }
   .price-note { font-size: 0.84rem !important; color: var(--ink-soft) !important; }
 
+  /* ── 行事曆 ── */
+  .cal-section { background: var(--white); }
+  #cal-inline {
+    width: 100%;
+    min-height: 640px;
+    margin-top: 2rem;
+    overflow: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+  }
+  /* 行事曆載入前、或是載入失敗時會看到這段，確保永遠有路可以預約 */
+  .cal-fallback {
+    margin-top: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .cal-fallback a { color: var(--navy-mid); font-weight: 500; }
+
   /* ── 預約表單 ── */
   .form-section { background: var(--navy-tint); }
   form { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
@@ -407,7 +426,7 @@
 <!-- ═══ 右上角浮動按鈕 ═══ -->
 <div class="float-btns">
   <button type="button" class="fbtn fbtn-lang" id="langBtn">English</button>
-  <a href="#book" class="fbtn fbtn-book">
+  <a href="#calendar" class="fbtn fbtn-book">
     <span class="zh">如何報名</span><span class="en">How to book</span>
   </a>
 </div>
@@ -725,6 +744,26 @@
   </div>
 </section>
 
+<!-- ═══ 行事曆：直接看可預約的日期並下訂 ═══
+     這一段是 cal.com 的 inline embed。
+     想換成別的行事曆連結，改頁面最下方 calLink 那一行就好。
+-->
+<section class="cal-section" id="calendar">
+  <div class="page-wrap">
+    <div class="section-eyebrow">Pick a time</div>
+    <h2 class="section-heading"><span class="zh">看看可以預約的時間</span><span class="en">See available times</span></h2>
+    <p class="section-lead"><span class="zh">下面是 1 對 1 課程目前開放的日期，選好時間就可以直接預約，不用等我回覆。Cafe Group 小班或還在考慮的話，用再下面的表單跟我說就好。</span><span class="en">Below are the dates currently open for 1-on-1 classes &mdash; pick a time and book straight away, no need to wait for me to reply. For the Cafe Group class, or if you&rsquo;re still deciding, use the form further down instead.</span></p>
+
+    <div id="cal-inline"></div>
+
+    <p class="cal-fallback">
+      <span class="zh">行事曆沒出現的話，點這裡開啟預約頁面：</span>
+      <span class="en">Calendar not loading? Open the booking page here:</span>
+      <a href="https://cal.com/jen.alsojill/1-on-1-coffee-course" target="_blank" rel="noopener">cal.com/jen.alsojill</a>
+    </p>
+  </div>
+</section>
+
 <!-- ═══ 預約表單 ═══ -->
 <section class="form-section" id="book">
   <div class="page-wrap">
@@ -881,6 +920,29 @@
     });
   })();
 </script>
+
+<!-- ═══ cal.com 行事曆 ═══
+     這段是 cal.com 後台 Embed → Inline 產生的官方程式碼，只改了兩個地方：
+       1. elementOrSelector 指到頁面上的 #cal-inline
+       2. cal-brand 從黑色改成頁面的咖啡色 #4A3428
+     換活動或換帳號只要改 calLink 那一行。
+-->
+<!-- Cal inline embed code begins -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "1-on-1-coffee-course", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+
+  Cal.ns["1-on-1-coffee-course"]("inline", {
+    elementOrSelector:"#cal-inline",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "jen.alsojill/1-on-1-coffee-course",
+  });
+
+  Cal.ns["1-on-1-coffee-course"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#4A3428"},"dark":{"cal-brand":"#D8C3B4"}},"hideEventTypeDetails":false,"layout":"month_view","theme":"light"});
+  </script>
+  <!-- Cal inline embed code ends -->
 
 </body>
 </html>
