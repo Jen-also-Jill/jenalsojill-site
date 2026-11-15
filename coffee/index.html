@@ -271,14 +271,16 @@
 
   /* ── 行事曆 ── */
   .cal-section { background: var(--white); }
+  /* 這裡絕對不要加 overflow: auto / scroll。
+     行事曆是 iframe，外面再包一層捲動區的話，手機上手指會被困在裡面，
+     點了日期之後整個頁面就滑不動了。高度交給 cal.com 自己算。 */
   #cal-inline {
     width: 100%;
-    min-height: 640px;
+    min-height: 420px;   /* 只是載入中的佔位高度，不限制實際高度 */
     margin-top: 2rem;
-    overflow: auto;
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
+    overflow: visible;
   }
+  #cal-inline iframe { width: 100% !important; border: 0; display: block; }
   /* 看完時間之後，把人帶到下面的表單 */
   .cal-next { margin-top: 1.6rem; text-align: center; }
   .cal-btn {
@@ -980,5 +982,36 @@ Cal.config.forwardQueryParams = true;
   </script>
   <!-- Cal inline embed code ends -->
 
+<script>
+  /* ── 修正手機上點了日期就滑不動的問題 ──
+     cal.com 的 iframe 內建捲動（已知問題 calcom #28475 / #13570）。
+     手機點日期後時段清單變長，手指的滑動會被 iframe 吃掉，整頁卡住。
+     iframe 高度 cal.com 本來就會自己動態調整，不需要內部捲動，
+     所以這裡把它關掉 —— 這也是官方修正 PR #28481 的做法。 */
+  (function () {
+    var box = document.getElementById('cal-inline');
+    if (!box) return;
+
+    function noScroll(f) {
+      if (!f || f.dataset.noScroll) return;
+      f.dataset.noScroll = '1';
+      f.setAttribute('scrolling', 'no');
+      f.style.overflow = 'hidden';
+    }
+
+    box.querySelectorAll('iframe').forEach(noScroll);
+
+    // 行事曆是載入後才插進來的，而且切換畫面時可能重建，所以要持續監看
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'IFRAME') noScroll(n);
+          else if (n.querySelectorAll) n.querySelectorAll('iframe').forEach(noScroll);
+        });
+      });
+    }).observe(box, { childList: true, subtree: true });
+  })();
+</script>
 </body>
 </html>
