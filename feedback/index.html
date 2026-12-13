@@ -157,6 +157,9 @@
 
   /* ── 完整分享（求職長文）── */
   .featured { padding-top: 0; }
+  /* 兩則以上的時候，每則各自帶一行前言 */
+  .card-lead { margin-top: 2.6rem; }
+  .card-lead + .long-card { margin-top: 0.9rem; }
   .long-card {
     background: var(--navy-tint);
     border: 1px solid var(--border);
@@ -483,8 +486,33 @@
 <section class="featured">
   <div class="page-wrap">
     <div class="section-eyebrow">In their own words</div>
-    <h2 class="section-heading">一段完整的求職歷程</h2>
-    <p class="section-lead">從 Vic 開車六天到 WA 找吊掛作業的工作，備齊證照卻一年投不到對應職位。</p>
+    <h2 class="section-heading">完整的求職歷程</h2>
+    <p class="section-lead">兩位客人從卡關到拿到工作的完整經過，都是本人寫下、經同意後分享。</p>
+
+    <!-- ── 第一則：FIFO 礦區廚房 ──
+         ★ 下面 t-svc 那行的服務名稱請確認是不是你實際提供的項目。
+         想跟另一則一樣在左邊放一個圓形代稱字母的話，
+         在 t-svc 前面加一行 <span class="t-avatar">X</span>，X 換成字母。 -->
+    <p class="card-lead section-lead">沒有礦區相關經驗，擔心投不到職缺，最後進了礦區廚房，已上工一個 swing。</p>
+
+    <article class="long-card">
+      <div class="long-head">
+        <span class="t-svc">礦區履歷服務</span>
+      </div>
+
+      <p>想分享一下我這次成功找到澳洲 FIFO 礦區工作的經驗，也特別感謝 Jen 在求職過程中給予我的幫助！😊 一開始接觸 FIFO 工作時，其實對這個行業並不是很了解，也不知道應該如何準備一份適合礦區工作的履歷。畢竟自己之前沒有相關的礦區工作經驗，所以剛開始也會擔心沒有經驗是不是很難獲得機會。</p>
+
+      <details class="long-more">
+        <summary>展開完整分享</summary>
+
+        <p>後來找到了 Jen 幫忙修改和優化履歷。她很有耐心地了解我的工作背景和經歷，並且針對 FIFO 工作的要求，幫我重新整理履歷內容，讓整份履歷看起來更加專業，也更能突出自己的優勢。 在完成履歷後，我開始陸續申請 FIFO 的工作機會。雖然求職過程需要一些時間和耐心，但最後很幸運地成功獲得了礦區工作的機會，也順利完成了相關培訓和 Induction，正式開始了我的 FIFO 工作生活。 目前我已經在礦區廚房工作了一個swing，真正體驗到了 FIFO 的工作環境和生活方式。</p>
+
+        <p>從一開始對這個行業完全陌生，到現在進入礦區工作，對我來說也是一個很特別的經歷。 真的很感謝 Jen 當初在履歷方面提供的專業協助，也很細心體貼的每次回覆，讓我在沒有礦區工作經驗的情況下，也能更有信心地踏出第一步。 如果你也正在考慮申請澳洲 FIFO 工作，卻不知道該如何準備履歷，我會很推薦 Jen 的履歷服務！❤️</p>
+      </details>
+    </article>
+
+    <!-- ── 第二則：吊掛作業 ── -->
+    <p class="card-lead section-lead">從 Vic 開車六天到 WA 找吊掛作業的工作，備齊證照卻一年投不到對應職位。</p>
 
     <article class="long-card">
       <div class="long-head">
@@ -549,19 +577,19 @@
         <p class="hint">不論選哪個，你的 Email 都不會出現在網站上。</p>
         <div class="opts">
           <label class="opt">
-            <input type="radio" name="署名方式" value="使用代稱" id="use-nick">
+            <input type="radio" name="署名方式" value="使用代稱" id="use-nick" checked>
             <span>我想用一個代稱</span>
           </label>
  
           <!-- 輸入框放在「代稱」這一項的正下方，選了之後才展開 -->
-          <div id="nick-wrap" hidden>
+          <div id="nick-wrap">
             <input type="text" id="nickname" name="代稱" maxlength="20"
               placeholder="例如：C、Jen">
             <p class="hint" style="margin:0.5rem 0 0;">只留一個英文字母也可以。</p>
           </div>
  
           <label class="opt">
-            <input type="radio" name="署名方式" value="匿名" checked>
+            <input type="radio" name="署名方式" value="匿名">
             <span>匿名分享就好</span>
           </label>
         </div>
@@ -712,7 +740,7 @@
 
       // 選了代稱卻沒填
       if (document.getElementById('use-nick').checked && !nickIn.value.trim()) {
-        error.textContent = '麻煩填一下你想用的代稱，或改選「匿名就好」。';
+        error.textContent = '麻煩填一下你想用的代稱，或改選「匿名分享就好」。';
         error.style.display = 'block';
         nickIn.focus();
         return;
